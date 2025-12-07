@@ -1,0 +1,418 @@
+<!-- Chosen Palette: Sacred Invitation (Warm Cream, Deep Burgundy, Muted Gold) -->
+<!-- Application Structure Plan: The SPA is designed as a vertical storytelling scroll, guiding the user from the legal concept of 'Justification' to the relational concept of 'The Table'. It is divided into four thematic sections: 1. The Host's Heart (Contrast), 2. The New Covenant (Elements), 3. Identity Transformation (Flow), and 4. Grace Economics (Data). This structure mirrors the sermon's progression from the 'Why' (God's desire) to the 'How' (Covenant) and finally the 'Result' (Identity & Reward). Interactive charts allow users to visualize abstract theological concepts like 'Grace' and 'Covenant Attributes'. -->
+<!-- Visualization & Content Choices: 
+1. **God vs. Idols (Radar Chart):** Goal: Compare. Method: Chart.js Radar. Justification: Effectively contrasts multiple qualitative attributes (Demands vs. Gives, Fear vs. Love) of false gods versus the true God described in the text.
+2. **The New Covenant (Doughnut Chart):** Goal: Inform. Method: Chart.js Doughnut. Justification: Visualizes the two distinct but unified elements of the covenant (Body & Blood) that make up the complete work of redemption.
+3. **Identity Shift (HTML Process Flow):** Goal: Organize. Method: Styled HTML/Tailwind Flexbox. Justification: Shows the linear progression of status change (Sinner -> Justified -> Son) clearly without prohibited SVG/Mermaid.
+4. **Economics of Grace (Bubble Chart):** Goal: Relationships. Method: Chart.js Bubble. Justification: Visualizes the inverse relationship between human merit and divine reward, using the sermon's analogy of Mephibosheth. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>하나님 나라의 식탁: 설교 인터랙티브 가이드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #FDFBF7; /* Warm Cream Background */
+            color: #4A4A4A; /* Soft Dark Grey Text */
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Noto Serif KR', serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        /* Custom Scrollbar for subtle look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4C4A8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C5A059;
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Hero Section -->
+    <header class="relative bg-[#FDFBF7] pt-20 pb-16 px-4 text-center border-b border-[#E5E0D8]">
+        <div class="max-w-4xl mx-auto">
+            <span class="inline-block py-1 px-3 rounded-full bg-[#EFEBE0] text-[#800020] text-sm font-semibold mb-4 tracking-wide">누가복음 22:14-20, 28-30</span>
+            <h1 class="text-4xl md:text-5xl font-bold text-[#2C2C2C] mb-6 leading-tight">하나님 나라의 식탁</h1>
+            <p class="text-lg md:text-xl text-[#6B6B6B] max-w-2xl mx-auto leading-relaxed">
+                법정의 '무죄' 선언을 넘어, 아버지의 '식탁'으로 초대받는 구원의 완성.<br>
+                그 은혜의 자리를 탐험해보세요.
+            </p>
+            <div class="mt-8 flex justify-center gap-4">
+                <button onclick="scrollToSection('section1')" class="px-6 py-2 bg-[#800020] text-white rounded hover:bg-[#600018] transition shadow-md">탐험 시작하기</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-12 space-y-24">
+
+        <!-- Intro Context -->
+        <section class="text-center max-w-3xl mx-auto">
+            <h2 class="text-2xl font-bold text-[#2C2C2C] mb-4">법정에서 식탁으로</h2>
+            <p class="text-[#4A4A4A] leading-relaxed">
+                지난주 우리는 죄인이 법정에서 의롭다 함을 얻는 <strong>칭의(Justification)</strong>를 확인했습니다. 
+                그러나 구원은 거기서 멈추지 않습니다. 석방된 죄수가 갈 곳이 없다면 온전한 구원이 아닙니다. 
+                오늘 본문은 우리를 <strong>식탁(Adoption)</strong>으로 부르시는 주님의 마음을 보여줍니다.
+                이 인터랙티브 페이지를 통해 그 깊은 의미를 확인해 보십시오.
+            </p>
+        </section>
+
+        <!-- Section 1: The Heart of the Host -->
+        <section id="section1" class="scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="border-l-4 border-[#800020] pl-6 mb-6">
+                        <h2 class="text-3xl font-bold text-[#2C2C2C]">1. 식탁을 차리시는 마음</h2>
+                        <p class="text-[#800020] font-medium mt-2">"내가... 원하고 원하였노라" (눅 22:15)</p>
+                    </div>
+                    <p class="text-[#4A4A4A] mb-6 leading-relaxed">
+                        세상의 신들은 인간에게 제물을 요구하지만, 예수님은 제자들에게 자신을 주기를 간절히 원하셨습니다. 
+                        이 차트는 세상의 우상과 우리 하나님의 속성을 비교하여 보여줍니다.
+                    </p>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-[#E5E0D8]">
+                        <h4 class="font-bold text-[#2C2C2C] mb-2">💡 핵심 포인트</h4>
+                        <ul class="space-y-2 text-sm text-[#555]">
+                            <li>• <strong>우상:</strong> 인간의 섬김을 받고자 함 (Taking)</li>
+                            <li>• <strong>하나님:</strong> 인간을 섬기며 먹이심 (Giving)</li>
+                            <li>• <strong>결과:</strong> 두려움이 아닌 사랑의 관계 형성</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-lg border border-[#E5E0D8]">
+                    <div class="chart-container">
+                        <canvas id="godVsIdolsChart"></canvas>
+                    </div>
+                    <p class="text-center text-xs text-gray-400 mt-4">데이터 시각화: 신적 속성 비교</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: The New Covenant -->
+        <section id="section2" class="bg-[#F5F2EB] -mx-4 px-4 py-16 md:px-12 md:rounded-3xl">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-[#2C2C2C] mb-4">2. 식탁 위에 세워진 새 언약</h2>
+                    <p class="text-[#4A4A4A] max-w-2xl mx-auto">
+                        예레미야 31장의 '새 언약' 예언이 성취되었습니다. 
+                        단순한 식사가 아닌, 주님의 살과 피로 맺어진 생명의 양식입니다.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="chart-container order-2 md:order-1">
+                        <canvas id="covenantChart"></canvas>
+                    </div>
+                    
+                    <div class="order-1 md:order-2 space-y-6">
+                        <div class="bg-white p-6 rounded-lg shadow-md card-hover border-l-4 border-[#C5A059]">
+                            <h3 class="text-xl font-bold text-[#2C2C2C] mb-2">🍞 떡 (Bread)</h3>
+                            <p class="text-[#555]">
+                                <strong>"너희를 위하여 주는 내 몸이라"</strong><br>
+                                자녀를 굶기지 않는 아버지의 사랑. 우리를 양육하시는 생명의 양식입니다.
+                            </p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md card-hover border-l-4 border-[#800020]">
+                            <h3 class="text-xl font-bold text-[#2C2C2C] mb-2">🍷 잔 (Cup)</h3>
+                            <p class="text-[#555]">
+                                <strong>"내 피로 세우는 새 언약이니"</strong><br>
+                                칭의의 붉은 도장. 사탄의 참소를 막고 '너는 의롭다'고 확증하는 보혈입니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Identity Transformation (Flow) -->
+        <section id="section3" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-[#2C2C2C]">3. 신분의 놀라운 변화</h2>
+                <p class="text-[#4A4A4A] mt-4 max-w-2xl mx-auto">
+                    눅 22:29 "내 아버지께서 나라를 내게 맡기신 것 같이 나도 너희에게 맡겨..."<br>
+                    우리는 법정의 죄인에서 왕의 식탁에 앉는 아들로 변화되었습니다.
+                </p>
+            </div>
+
+            <!-- Structured HTML Diagram -->
+            <div class="flex flex-col md:flex-row justify-center items-center gap-4 max-w-5xl mx-auto">
+                <!-- Step 1 -->
+                <div class="w-full md:w-1/3 bg-white p-8 rounded-xl shadow-sm border border-[#E5E0D8] text-center relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-gray-400"></div>
+                    <div class="text-4xl mb-4 opacity-50">⛓️</div>
+                    <h3 class="text-xl font-bold text-gray-700">죄인 (Sinner)</h3>
+                    <p class="text-sm text-gray-500 mt-2">심판의 대상<br>죽을 수밖에 없는 존재</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="text-[#C5A059] text-2xl animate-pulse">
+                    &#10142;
+                </div>
+
+                <!-- Step 2 -->
+                <div class="w-full md:w-1/3 bg-white p-8 rounded-xl shadow-sm border border-[#E5E0D8] text-center relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-[#800020]"></div>
+                    <div class="text-4xl mb-4 opacity-80">⚖️</div>
+                    <h3 class="text-xl font-bold text-[#800020]">칭의 (Justified)</h3>
+                    <p class="text-sm text-gray-500 mt-2">법적 무죄 선언<br>그리스도의 피로 씻음</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="text-[#C5A059] text-2xl animate-pulse">
+                    &#10142;
+                </div>
+
+                <!-- Step 3 -->
+                <div class="w-full md:w-1/3 bg-[#800020] p-8 rounded-xl shadow-lg text-center relative overflow-hidden transform scale-105">
+                    <div class="text-4xl mb-4 text-white">👑</div>
+                    <h3 class="text-xl font-bold text-white">상속자 (Heir)</h3>
+                    <p class="text-sm text-red-100 mt-2">왕의 식탁 교제<br>나라를 다스리는 권세</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Economics of Grace -->
+        <section id="section4" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="order-2 lg:order-1 bg-white p-4 rounded-xl shadow-lg border border-[#E5E0D8]">
+                <div class="chart-container">
+                    <canvas id="graceChart"></canvas>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2">
+                <div class="border-l-4 border-[#C5A059] pl-6 mb-6">
+                    <h2 class="text-3xl font-bold text-[#2C2C2C]">4. 은혜의 경제학</h2>
+                    <p class="text-[#C5A059] font-medium mt-2">자격 없는 자에게 주어지는 최고의 대우</p>
+                </div>
+                <p class="text-[#4A4A4A] mb-6 leading-relaxed">
+                    다윗 왕이 다리 저는 므비보셋을 왕궁으로 불러 "항상 내 상에서 먹을지니라"고 한 것처럼(삼하 9:7), 주님은 자격 없는 우리를 하나님 나라의 식탁으로 부르셨습니다.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-center p-3 bg-white rounded border border-[#E5E0D8]">
+                        <span class="w-3 h-3 rounded-full bg-[#C5A059] mr-3"></span>
+                        <span class="text-sm"><strong>므비보셋:</strong> 사울의 손자, 다리 저는 자 &rarr; 왕의 식탁</span>
+                    </div>
+                    <div class="flex items-center p-3 bg-white rounded border border-[#E5E0D8]">
+                        <span class="w-3 h-3 rounded-full bg-[#800020] mr-3"></span>
+                        <span class="text-sm"><strong>성도:</strong> 죄인, 연약한 자 &rarr; 하나님 나라 통치</span>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-500 mt-6 italic">
+                    * 차트는 우리의 낮은 공로(X축)에도 불구하고 높은 보상(Y축)을 받는 은혜의 원리를 보여줍니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- CTA / Conclusion -->
+        <footer class="bg-[#2C2C2C] text-white py-16 px-4 rounded-t-3xl mt-12 text-center">
+            <h2 class="text-3xl font-serif mb-6">초대의 말씀</h2>
+            <p class="max-w-2xl mx-auto text-gray-300 mb-8 leading-relaxed">
+                오늘 이 성찬은 영원한 어린 양의 혼인 잔치(계 19:9)의 예고편입니다.<br>
+                잔을 받으며 <strong>칭의</strong>를 확신하고, 떡을 받으며 <strong>자녀됨</strong>을 회복하십시오.<br>
+                주님은 지금도 여러분과 함께 먹기를 원하고 원하십니다.
+            </p>
+            <div class="inline-block border border-[#C5A059] text-[#C5A059] px-8 py-3 rounded hover:bg-[#C5A059] hover:text-white transition duration-300 cursor-pointer">
+                아멘, 믿음으로 참여합니다
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // Smooth Scroll Helper
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- Chart.js Configurations ---
+
+        // 1. Label Formatting Helper (Wrap text > 16 chars)
+        function formatLabels(labels) {
+            return labels.map(label => {
+                if (label.length > 16) {
+                    const words = label.split(' ');
+                    const lines = [];
+                    let currentLine = words[0];
+                    for (let i = 1; i < words.length; i++) {
+                        if ((currentLine + " " + words[i]).length < 16) {
+                            currentLine += " " + words[i];
+                        } else {
+                            lines.push(currentLine);
+                            currentLine = words[i];
+                        }
+                    }
+                    lines.push(currentLine);
+                    return lines;
+                }
+                return label;
+            });
+        }
+
+        // Shared Tooltip Config
+        const commonTooltipOptions = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) return label.join(' ');
+                    return label;
+                }
+            }
+        };
+
+        // --- Chart 1: God vs Idols (Radar) ---
+        const ctxRadar = document.getElementById('godVsIdolsChart').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: formatLabels(["희생을 요구함", "생명을 공급함", "두려움의 관계", "사랑의 관계", "착취 (Taking)", "섬김 (Serving)"]),
+                datasets: [{
+                    label: '세상의 우상',
+                    data: [90, 10, 90, 10, 90, 10],
+                    fill: true,
+                    backgroundColor: 'rgba(107, 114, 128, 0.2)', // Grey
+                    borderColor: 'rgb(107, 114, 128)',
+                    pointBackgroundColor: 'rgb(107, 114, 128)',
+                }, {
+                    label: '우리 하나님',
+                    data: [10, 95, 10, 95, 10, 95],
+                    fill: true,
+                    backgroundColor: 'rgba(128, 0, 32, 0.2)', // Burgundy
+                    borderColor: '#800020',
+                    pointBackgroundColor: '#800020',
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(0,0,0,0.1)' },
+                        grid: { color: 'rgba(0,0,0,0.05)' },
+                        pointLabels: { font: { size: 12 }, color: '#4A4A4A' },
+                        ticks: { display: false, max: 100 }
+                    }
+                },
+                plugins: {
+                    tooltip: commonTooltipOptions,
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // --- Chart 2: Covenant Composition (Doughnut) ---
+        const ctxPie = document.getElementById('covenantChart').getContext('2d');
+        new Chart(ctxPie, {
+            type: 'doughnut',
+            data: {
+                labels: formatLabels(["주님의 몸 (생명의 양식)", "주님의 피 (죄 사함의 언약)"]),
+                datasets: [{
+                    data: [50, 50],
+                    backgroundColor: ['#C5A059', '#800020'], // Gold & Burgundy
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: {
+                    tooltip: commonTooltipOptions,
+                    legend: { position: 'bottom', labels: { padding: 20, font: { size: 12 } } }
+                }
+            }
+        });
+
+        // --- Chart 4: Economics of Grace (Bubble) ---
+        const ctxBubble = document.getElementById('graceChart').getContext('2d');
+        new Chart(ctxBubble, {
+            type: 'bubble',
+            data: {
+                datasets: [{
+                    label: '세상의 원리 (자격=보상)',
+                    data: [{ x: 90, y: 90, r: 10 }, { x: 10, y: 10, r: 5 }],
+                    backgroundColor: 'rgba(156, 163, 175, 0.3)',
+                    borderColor: 'rgb(156, 163, 175)'
+                }, {
+                    label: '하나님 나라 (은혜)',
+                    data: [
+                        { x: 10, y: 90, r: 25 }, // Mephibosheth/Us
+                    ],
+                    backgroundColor: 'rgba(197, 160, 89, 0.8)', // Gold
+                    borderColor: '#C5A059'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        title: { display: true, text: '나의 자격/공로 (Human Merit)' },
+                        min: 0, max: 100,
+                        grid: { display: false }
+                    },
+                    y: {
+                        title: { display: true, text: '받는 영광 (Divine Reward)' },
+                        min: 0, max: 100,
+                        grid: { color: 'rgba(0,0,0,0.05)' }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                if (context.dataset.label === '하나님 나라 (은혜)') {
+                                    return '자격은 없으나(Low X) 왕의 식탁을 누림(High Y)';
+                                }
+                                return context.dataset.label;
+                            }
+                        }
+                    },
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
